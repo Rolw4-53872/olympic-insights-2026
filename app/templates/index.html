@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Olympic Insights 2026 - Home{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center py-5">
+    <div class="container">
+        <div class="olympic-logo mb-4">
+            <span class="ring ring-blue">&#9711;</span>
+            <span class="ring ring-yellow">&#9711;</span>
+            <span class="ring ring-black">&#9711;</span>
+            <span class="ring ring-green">&#9711;</span>
+            <span class="ring ring-red">&#9711;</span>
+        </div>
+        <h1 class="display-3 fw-bold text-white mb-3">Olympic Insights <span class="text-warning">2026</span></h1>
+        <p class="lead text-light mb-2">AI-Powered Olympic Analytics Platform</p>
+        <p class="text-muted mb-4 mx-auto" style="max-width:650px;">
+            Real-time sentiment analysis, geographic insights, and audience engagement tracking
+            from social media conversations about the Olympic Games.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/dashboard" class="btn btn-warning btn-lg px-4">
+                <i class="bi bi-speedometer2 me-2"></i>Launch Dashboard
+            </a>
+            <a href="/map" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-globe-americas me-2"></i>Explore Map
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+                            <i class="bi bi-robot fs-3"></i>
+                        </div>
+                        <h5 class="text-white">AI Sentiment Analysis</h5>
+                        <p class="text-muted">BERT-powered NLP classifies tweets as positive, negative, or neutral with real-time sentiment scoring.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+                            <i class="bi bi-globe2 fs-3"></i>
+                        </div>
+                        <h5 class="text-white">Interactive World Map</h5>
+                        <p class="text-muted">Geographic heat map showing tweet density, sentiment, and top athletes by country with click-to-explore details.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-secondary h-100 feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:64px;height:64px;">
+                            <i class="bi bi-trophy fs-3"></i>
+                        </div>
+                        <h5 class="text-white">Medal Tracker</h5>
+                        <p class="text-muted">Live medal standings linked with social media reactions, correlating real results with audience sentiment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark">
+    <div class="container">
+        <h3 class="text-center text-white mb-5">Platform Architecture</h3>
+        <div class="row g-3 justify-content-center">
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-twitter text-info fs-4"></i>
+                    <small>X API</small>
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-center"><i class="bi bi-arrow-right text-muted fs-4"></i></div>
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-code-slash text-success fs-4"></i>
+                    <small>Python Scraper</small>
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-center"><i class="bi bi-arrow-right text-muted fs-4"></i></div>
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-robot text-warning fs-4"></i>
+                    <small>AI / BERT</small>
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-center"><i class="bi bi-arrow-right text-muted fs-4"></i></div>
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-database text-danger fs-4"></i>
+                    <small>SQL Database</small>
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-center"><i class="bi bi-arrow-right text-muted fs-4"></i></div>
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-window-stack text-primary fs-4"></i>
+                    <small>Flask API</small>
+                </div>
+            </div>
+            <div class="col-auto d-flex align-items-center"><i class="bi bi-arrow-right text-muted fs-4"></i></div>
+            <div class="col-auto">
+                <div class="arch-step">
+                    <i class="bi bi-bar-chart-line text-info fs-4"></i>
+                    <small>Dashboard</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h3 class="text-center text-white mb-5">Quick Stats</h3>
+        <div class="row g-4" id="home-kpis">
+            <div class="col-6 col-md-3">
+                <div class="card bg-dark border-primary text-center p-3">
+                    <h2 class="text-primary mb-0" id="home-tweets">--</h2>
+                    <small class="text-muted">Tweets Analyzed</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card bg-dark border-success text-center p-3">
+                    <h2 class="text-success mb-0" id="home-countries">--</h2>
+                    <small class="text-muted">Countries</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card bg-dark border-warning text-center p-3">
+                    <h2 class="text-warning mb-0" id="home-sports">--</h2>
+                    <small class="text-muted">Sports Tracked</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card bg-dark border-info text-center p-3">
+                    <h2 class="text-info mb-0" id="home-positive">--</h2>
+                    <small class="text-muted">Positive Sentiment</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const res = await fetch('/api/kpis');
+        const d = await res.json();
+        document.getElementById('home-tweets').textContent = d.total_tweets.toLocaleString();
+        document.getElementById('home-countries').textContent = d.total_countries;
+        document.getElementById('home-sports').textContent = d.total_sports;
+        document.getElementById('home-positive').textContent = d.positive_pct + '%';
+    } catch(e) {
+        console.log('KPIs not loaded yet - seed the database first');
+    }
+});
+</script>
+{% endblock %}

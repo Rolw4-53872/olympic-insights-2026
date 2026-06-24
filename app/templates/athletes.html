@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Athletes - Olympic Insights 2026{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="text-white mb-4"><i class="bi bi-people me-2"></i>Top Mentioned Athletes</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div class="card chart-card border-0">
+                <div class="card-body">
+                    <h6 class="text-white mb-3">Athlete Mentions Ranking</h6>
+                    <canvas id="athletes-bar-chart" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card chart-card border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-white mb-3">Mentions Distribution</h6>
+                    <canvas id="athletes-pie-chart" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card chart-card border-0">
+        <div class="card-body">
+            <h6 class="text-white mb-3">Athletes Leaderboard</h6>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Athlete</th>
+                            <th>Country</th>
+                            <th>Mentions</th>
+                            <th>Popularity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="athletes-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const res = await fetch('/api/top-athletes');
+    const data = await res.json();
+    if (!data.length) return;
+
+    const maxMentions = data[0].mentions;
+    const colors = ['#f1c40f','#e67e22','#e74c3c','#9b59b6','#3498db','#1abc9c','#2ecc71','#34495e','#95a5a6','#d35400'];
+
+    new Chart(document.getElementById('athletes-bar-chart'), {
+        type: 'bar',
+        data: {
+            labels: data.map(a => a.name),
+            datasets: [{
+                label: 'Mentions',
+                data: data.map(a => a.mentions),
+                backgroundColor: colors,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#999' } },
+                y: { grid: { display: false }, ticks: { color: '#ccc', font: { size: 13 } } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('athletes-pie-chart'), {
+        type: 'doughnut',
+        data: {
+            labels: data.map(a => a.name),
+            datasets: [{ data: data.map(a => a.mentions), backgroundColor: colors, borderWidth: 0 }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom', labels: { color: '#ccc', boxWidth: 12, padding: 8 } } }
+        }
+    });
+
+    const tbody = document.getElementById('athletes-table');
+    data.forEach((a, i) => {
+        const pct = Math.round((a.mentions / maxMentions) * 100);
+        tbody.innerHTML += `
+        <tr>
+            <td><span class="badge bg-warning text-dark">${i + 1}</span></td>
+            <td class="fw-bold">${a.name}</td>
+            <td>${a.country}</td>
+            <td>${a.mentions.toLocaleString()}</td>
+            <td>
+                <div class="progress bg-dark" style="height:20px;">
+                    <div class="progress-bar" style="width:${pct}%;background:${colors[i]};">${pct}%</div>
+                </div>
+            </td>
+        </tr>`;
+    });
+});
+</script>
+{% endblock %}

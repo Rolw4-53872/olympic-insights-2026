@@ -1,0 +1,209 @@
+:root {
+    --bg-dark: #0d1117;
+    --bg-card: #161b22;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-muted: #8b949e;
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Navbar */
+.navbar { padding: 0.75rem 1rem; }
+.olympic-rings { color: var(--gold); letter-spacing: -4px; font-size: 0.9rem; }
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1f2e 100%);
+    padding: 5rem 0 !important;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,215,0,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(59,130,246,0.03) 0%, transparent 50%);
+    animation: pulse-bg 8s ease-in-out infinite alternate;
+}
+@keyframes pulse-bg {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* Olympic Rings */
+.olympic-logo { font-size: 3rem; letter-spacing: -8px; }
+.ring { font-weight: bold; }
+.ring-blue { color: #0085c7; }
+.ring-yellow { color: #f4c300; }
+.ring-black { color: #999; }
+.ring-green { color: #009f3d; }
+.ring-red { color: #df0024; }
+
+/* Cards */
+.card { background-color: var(--bg-card); border-color: var(--border); }
+.chart-card { background: var(--bg-card); border-radius: 0.75rem; }
+.feature-card { transition: transform 0.2s, box-shadow 0.2s; }
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: var(--bg-card);
+    border-radius: 0.75rem;
+    transition: transform 0.15s;
+}
+.kpi-card:hover { transform: translateY(-2px); }
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+.kpi-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sentiment Gauges */
+.sentiment-gauge { padding: 1rem 0; }
+.gauge-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    position: relative;
+}
+.gauge-circle.positive {
+    background: conic-gradient(#2ecc71 0%, transparent 0%);
+    color: #2ecc71;
+    box-shadow: 0 0 20px rgba(46,204,113,0.2);
+}
+.gauge-circle.neutral {
+    background: conic-gradient(#95a5a6 0%, transparent 0%);
+    color: #95a5a6;
+    box-shadow: 0 0 20px rgba(149,165,166,0.2);
+}
+.gauge-circle.negative {
+    background: conic-gradient(#e74c3c 0%, transparent 0%);
+    color: #e74c3c;
+    box-shadow: 0 0 20px rgba(231,76,60,0.2);
+}
+.gauge-circle::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--bg-card);
+}
+.gauge-circle span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Architecture Steps */
+.arch-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 90px;
+}
+.arch-step small { color: var(--text-muted); font-size: 0.7rem; }
+
+/* Map */
+#world-map { background: #0d1117; }
+.legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.map-popup { min-width: 220px; }
+.map-popup h6 { margin-bottom: 0.5rem; }
+.map-popup .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+}
+.map-popup .stat-row:last-child { border-bottom: none; }
+.map-popup .stat-label { color: #8b949e; }
+.map-popup .stat-value { font-weight: 600; color: #e6edf3; }
+
+/* Country Detail Panel */
+#country-info .detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+#country-info .detail-item:last-child { border-bottom: none; }
+#country-info .detail-label { color: var(--text-muted); font-size: 0.85rem; }
+#country-info .detail-value { color: var(--text-primary); font-weight: 600; }
+
+/* Tables */
+.table-dark { --bs-table-bg: var(--bg-card); }
+.table-dark th {
+    border-color: var(--border);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+.table-hover > tbody > tr:hover { background-color: rgba(255,255,255,0.03); }
+.progress { border-radius: 10px; }
+.progress-bar { border-radius: 10px; font-size: 0.7rem; }
+
+/* Footer */
+footer { background: var(--bg-card) !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section { padding: 3rem 0 !important; }
+    .hero-section h1 { font-size: 2rem; }
+    .olympic-logo { font-size: 2rem; letter-spacing: -5px; }
+    .kpi-value { font-size: 1.2rem; }
+    .arch-step { min-width: 70px; padding: 0.75rem; }
+}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Medals - Olympic Insights 2026{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="text-white mb-4"><i class="bi bi-trophy me-2"></i>Medal Standings</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 text-center p-4" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+                <i class="bi bi-trophy-fill fs-1" style="color:#ffd700;"></i>
+                <h3 class="text-warning mt-2 mb-0" id="total-gold">--</h3>
+                <small class="text-muted">Total Gold Medals</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 text-center p-4" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+                <i class="bi bi-trophy-fill fs-1" style="color:#c0c0c0;"></i>
+                <h3 style="color:#c0c0c0;" class="mt-2 mb-0" id="total-silver">--</h3>
+                <small class="text-muted">Total Silver Medals</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 text-center p-4" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+                <i class="bi bi-trophy-fill fs-1" style="color:#cd7f32;"></i>
+                <h3 style="color:#cd7f32;" class="mt-2 mb-0" id="total-bronze">--</h3>
+                <small class="text-muted">Total Bronze Medals</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-7">
+            <div class="card chart-card border-0">
+                <div class="card-body">
+                    <h6 class="text-white mb-3">Top Countries by Medal Count</h6>
+                    <canvas id="medals-chart" height="350"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card chart-card border-0">
+                <div class="card-body">
+                    <h6 class="text-white mb-3">Medal Distribution (Top 10)</h6>
+                    <canvas id="medals-pie" height="350"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card chart-card border-0">
+        <div class="card-body">
+            <h6 class="text-white mb-3">Full Medal Table</h6>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Country</th>
+                            <th class="text-center"><i class="bi bi-trophy-fill" style="color:#ffd700;"></i> Gold</th>
+                            <th class="text-center"><i class="bi bi-trophy-fill" style="color:#c0c0c0;"></i> Silver</th>
+                            <th class="text-center"><i class="bi bi-trophy-fill" style="color:#cd7f32;"></i> Bronze</th>
+                            <th class="text-center">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medals-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const res = await fetch('/api/medals-table');
+    const data = await res.json();
+    if (!data.length) return;
+
+    document.getElementById('total-gold').textContent = data.reduce((s, d) => s + d.gold, 0);
+    document.getElementById('total-silver').textContent = data.reduce((s, d) => s + d.silver, 0);
+    document.getElementById('total-bronze').textContent = data.reduce((s, d) => s + d.bronze, 0);
+
+    const top10 = data.slice(0, 10);
+
+    new Chart(document.getElementById('medals-chart'), {
+        type: 'bar',
+        data: {
+            labels: top10.map(d => d.country),
+            datasets: [
+                { label: 'Gold', data: top10.map(d => d.gold), backgroundColor: '#ffd700', borderRadius: 4 },
+                { label: 'Silver', data: top10.map(d => d.silver), backgroundColor: '#c0c0c0', borderRadius: 4 },
+                { label: 'Bronze', data: top10.map(d => d.bronze), backgroundColor: '#cd7f32', borderRadius: 4 }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: { stacked: true, grid: { display: false }, ticks: { color: '#ccc' } },
+                y: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#999' } }
+            },
+            plugins: { legend: { labels: { color: '#ccc' } } }
+        }
+    });
+
+    new Chart(document.getElementById('medals-pie'), {
+        type: 'doughnut',
+        data: {
+            labels: top10.map(d => d.country),
+            datasets: [{
+                data: top10.map(d => d.total),
+                backgroundColor: ['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22','#1abc9c','#34495e','#d35400','#95a5a6'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom', labels: { color: '#ccc', boxWidth: 12, padding: 8 } } }
+        }
+    });
+
+    const tbody = document.getElementById('medals-table');
+    data.forEach(d => {
+        tbody.innerHTML += `
+        <tr>
+            <td><span class="badge bg-secondary">${d.rank}</span></td>
+            <td class="fw-bold">${d.country}</td>
+            <td class="text-center">${d.gold}</td>
+            <td class="text-center">${d.silver}</td>
+            <td class="text-center">${d.bronze}</td>
+            <td class="text-center"><span class="badge bg-primary fs-6">${d.total}</span></td>
+        </tr>`;
+    });
+});
+</script>
+{% endblock %}
